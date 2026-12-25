@@ -1,124 +1,37 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BIG5 — Aday Arşivi</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6f4f1"><title>BIG5 — Fan Community</title>
 <style>
-:root{--ink:#171717;--muted:#777;--line:#e8e8e8;--paper:#fff;--soft:#f6f6f4}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{padding:28px 6vw 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:30px;font-weight:900;letter-spacing:-2px}.edition{font-size:11px;letter-spacing:2px;color:var(--muted)}
-main{max-width:1100px;margin:auto;padding:38px 6vw 70px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
-h1{font-size:clamp(34px,7vw,64px);letter-spacing:-3px;line-height:.98;margin:12px 0}
-.intro{color:var(--muted);max-width:580px;line-height:1.6;margin:18px 0 30px}
-.stats{display:flex;gap:28px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:28px;flex-wrap:wrap}
-.stat strong{display:block;font-size:24px}.stat span{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
-.controls{display:grid;grid-template-columns:1fr auto;gap:10px;margin-bottom:14px}
-input,select{font:inherit;border:1px solid #ddd;background:#fff;border-radius:10px;padding:14px;color:var(--ink);min-width:0}
-input:focus,select:focus{outline:2px solid #aaa;outline-offset:2px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 22px}
-.filters button{border:1px solid #ddd;background:#fff;border-radius:99px;padding:9px 14px;font:inherit;font-size:13px}
-.filters button.active{background:#171717;color:white;border-color:#171717}
-.resultline{font-size:12px;color:var(--muted);margin-bottom:12px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.person{border:1px solid var(--line);border-radius:13px;padding:16px;text-align:left;background:white;cursor:pointer;min-height:120px;transition:.15s}
-.person:hover{border-color:#999;transform:translateY(-2px)}
-.number{font-size:10px;color:#999;letter-spacing:1px}.name{font-size:17px;font-weight:700;margin:12px 0 9px}
-.tag{display:inline-block;font-size:10px;color:#666;background:var(--soft);padding:5px 8px;border-radius:99px}
-footer{margin-top:48px;border-top:1px solid var(--line);padding-top:18px;color:#999;font-size:11px;letter-spacing:1px}
-.modal{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}
-.modal.show{display:flex}.panel{background:white;border-radius:16px;max-width:520px;width:100%;padding:25px;max-height:85vh;overflow:auto}
-.close{float:right;border:0;background:#eee;border-radius:50%;width:34px;height:34px;font-size:20px}
-.panel h2{font-size:30px;letter-spacing:-1px;margin:14px 0 8px}.panel p{line-height:1.6;color:#555}
-.meta{font-size:11px;color:#888;letter-spacing:1px;text-transform:uppercase}
-@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding-top:28px}.controls{grid-template-columns:1fr}.stats{gap:18px}}
-@media(max-width:390px){.grid{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<header><div class="logo">BIG5</div><div class="edition">THE CANDIDATE ARCHIVE</div></header>
-<main>
-<div class="eyebrow">Yarışma arşivi / Competition archive</div>
-<h1>Adayları<br>keşfet.</h1>
-<p class="intro">BIG5 adaylarının profilleri, sezon bilgileri ve yarışma yolculukları. İsim veya numara ile arama yapabilir, sezonlara göre filtreleyebilirsin.</p>
-<div class="stats"><div class="stat"><strong>26</strong><span>Aday</span></div><div class="stat"><strong>2</strong><span>Sezon</span></div><div class="stat"><strong>10</strong><span>Kaydedilmiş ayrılık</span></div></div>
-<div class="controls">
-<input id="search" type="search" placeholder="İsim veya aday numarası ara…" autocomplete="off">
-<select id="season"><option value="all">Tüm sezonlar</option><option value="prep">Hazırlık Sezonu</option><option value="main">Ana Sezon</option></select>
+:root{--bg:#f6f4f1;--surface:#fff;--surface2:#efede9;--text:#242321;--muted:#85817b;--line:#e8e5df;--accent:#8b79c9;--accent-soft:#eeeafb;--shadow:0 10px 30px rgba(45,39,31,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.02em}button,input{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:auto;padding:22px 28px 70px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:28px}.brand{font-size:25px;font-weight:850;letter-spacing:-.08em}.brand span{color:var(--accent)}.top-right{display:flex;align-items:center;gap:10px}.season-switch{display:flex;background:var(--surface2);padding:4px;border-radius:14px}.season-switch button{border:0;background:transparent;color:var(--muted);padding:9px 13px;border-radius:10px;font-size:12px;font-weight:700}.season-switch button.active{background:var(--surface);color:var(--text);box-shadow:0 2px 8px #0000000b}.round{border:1px solid var(--line);background:var(--surface);width:38px;height:38px;border-radius:50%;font-size:16px}.layout{display:grid;grid-template-columns:205px minmax(0,1fr);gap:28px}.sidebar{position:sticky;top:18px;align-self:start}.side-label{font-size:10px;font-weight:800;color:var(--muted);letter-spacing:.13em;margin:12px 0 10px 12px}.nav{display:grid;gap:4px}.nav button{display:flex;align-items:center;gap:12px;border:0;background:transparent;color:#77736e;text-align:left;padding:11px 12px;border-radius:12px;font-size:13px;font-weight:650}.nav button.active,.nav button:hover{background:var(--surface);color:var(--text);box-shadow:0 3px 12px #00000008}.nav .ico{width:20px;text-align:center;font-size:16px}.side-note{margin-top:24px;padding:15px;background:linear-gradient(140deg,#eeeafb,#f7eaf0);border-radius:17px;font-size:12px;line-height:1.5;color:#51486a}.main{min-width:0}.welcome{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin:4px 0 22px}.eyebrow{font-size:11px;font-weight:800;color:var(--accent);letter-spacing:.12em;text-transform:uppercase}.welcome h1{font-size:clamp(27px,4vw,39px);line-height:1.05;letter-spacing:-.065em;margin:8px 0}.welcome p{margin:0;color:var(--muted);font-size:13px}.date-pill{white-space:nowrap;background:var(--surface);border:1px solid var(--line);padding:9px 12px;border-radius:30px;color:var(--muted);font-size:11px}.hero{position:relative;overflow:hidden;min-height:245px;border-radius:25px;background:linear-gradient(115deg,#dcd5f0,#e9dce8 58%,#f4e8df);padding:28px;display:flex;align-items:center;box-shadow:var(--shadow);margin-bottom:23px}.hero:after{content:"";position:absolute;width:270px;height:270px;border-radius:50%;background:rgba(255,255,255,.35);right:9%;top:-85px}.hero-copy{position:relative;z-index:1;max-width:430px}.hero-tag{display:inline-flex;padding:7px 10px;border-radius:30px;background:#ffffff9c;color:#665b83;font-size:10px;font-weight:800;letter-spacing:.08em}.hero h2{font-size:clamp(27px,4vw,40px);letter-spacing:-.065em;line-height:1.02;margin:14px 0 9px}.hero p{font-size:13px;color:#625c6c;line-height:1.55;max-width:340px;margin:0 0 18px}.primary{border:0;background:#292631;color:#fff;padding:11px 16px;border-radius:12px;font-size:12px;font-weight:750}.hero-art{position:absolute;right:8%;bottom:-12px;z-index:1;display:flex;align-items:end;gap:10px;transform:rotate(-4deg)}.art-card{width:92px;height:142px;border:5px solid #ffffffb8;border-radius:17px;background:linear-gradient(160deg,#b4a4d9,#f2c9d8);box-shadow:0 12px 25px #57496c33;display:flex;align-items:center;justify-content:center;color:#ffffffd9;font-size:28px}.art-card:nth-child(2){height:168px;background:linear-gradient(160deg,#e4b9a9,#d9c9ed);transform:rotate(8deg)}.art-card:nth-child(3){height:125px;background:linear-gradient(160deg,#a9c8c1,#e8d9b9);transform:rotate(13deg)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px}.stat{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:15px 17px}.stat strong{font-size:21px;letter-spacing:-.05em}.stat span{display:block;color:var(--muted);font-size:11px;margin-top:4px}.section-head{display:flex;align-items:end;justify-content:space-between;margin:27px 0 13px;gap:12px}.section-head h3{font-size:18px;letter-spacing:-.05em;margin:0}.section-head p{font-size:11px;color:var(--muted);margin:4px 0 0}.text-link{border:0;background:transparent;color:var(--accent);font-weight:750;font-size:11px}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.candidate{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:9px;min-width:0;transition:.2s}.candidate:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.photo{height:135px;border-radius:12px;background:linear-gradient(145deg,#e9e4f1,#f2e7e1);display:flex;align-items:center;justify-content:center;color:#958aa8;font-size:11px;text-align:center;padding:12px;position:relative;overflow:hidden}.photo:before{content:"";position:absolute;width:85px;height:85px;border-radius:50%;background:#ffffff55;top:-27px;right:-15px}.photo small{position:relative;z-index:1}.candidate h4{font-size:13px;margin:10px 2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:10px;padding:0 2px 3px}.status{background:#f1efeb;color:#77716a;border-radius:20px;padding:5px 7px;font-size:9px;font-weight:750}.columns{display:grid;grid-template-columns:1.25fr .9fr;gap:14px;margin-top:24px}.panel{background:var(--surface);border:1px solid var(--line);border-radius:19px;padding:17px}.post{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.post:last-child{border:0;padding-bottom:0}.avatar{width:34px;height:34px;flex:none;border-radius:50%;background:linear-gradient(140deg,#d7c9ef,#f2d8dc);display:grid;place-items:center;font-size:12px;font-weight:800;color:#665b83}.post b{font-size:12px}.post p{font-size:12px;color:#6f6b66;line-height:1.5;margin:5px 0}.post small{font-size:10px;color:#aaa39b}.vote{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.vote button{border:1px solid var(--line);border-radius:13px;padding:13px 8px;background:#faf9f7;font-weight:800;font-size:12px}.vote button:first-child{color:#5c8c78;background:#edf5f0}.vote button:last-child{color:#ba7182;background:#faeff1}.poll-note{font-size:10px;color:var(--muted);line-height:1.5;margin:11px 0 0}.search{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:13px;padding:11px 13px;margin:0 0 14px;outline:none;color:var(--text);font-size:12px}.search:focus{border-color:var(--accent)}.footer{text-align:center;color:#aaa39b;font-size:10px;margin-top:34px}.mobile-nav{display:none}
+body.dark{--bg:#19191d;--surface:#242429;--surface2:#303037;--text:#f1eff3;--muted:#aaa5b0;--line:#393840;--accent:#b4a4ed;--accent-soft:#373044;--shadow:0 10px 30px rgba(0,0,0,.18)}body.dark .nav button{color:#aaa5b0}body.dark .nav button.active,body.dark .nav button:hover{color:var(--text)}body.dark .status{background:#393840;color:#c7c1cb}body.dark .vote button{background:#303037}body.dark .vote button:first-child{background:#25362f}body.dark .vote button:last-child{background:#3d2b32}body.dark .post p{color:#b7b1bb}
+@media(max-width:800px){.app{padding:17px 16px 85px}.layout{display:block}.sidebar{display:none}.top{margin-bottom:23px}.welcome{align-items:flex-start}.date-pill{display:none}.hero{min-height:225px;padding:22px}.hero-art{right:-1%;opacity:.75;transform:scale(.8) rotate(-4deg);transform-origin:bottom right}.hero-copy{max-width:65%}.hero p{font-size:12px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.photo{height:160px}.columns{grid-template-columns:1fr}.mobile-nav{position:fixed;display:flex;bottom:0;left:0;right:0;z-index:10;background:var(--surface);border-top:1px solid var(--line);justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom))}.mobile-nav button{border:0;background:transparent;color:var(--muted);font-size:10px;display:grid;gap:4px;justify-items:center}.mobile-nav span{font-size:17px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:18px}}
+@media(max-width:390px){.hero-copy{max-width:75%}.hero-art{opacity:.35}.hero h2{font-size:28px}.photo{height:140px}}
+</style></head>
+<body><div class="app">
+<header class="top"><div class="brand">BIG<span>5</span></div><div class="top-right"><div class="season-switch"><button class="active" data-season="boy">BOY SEASON</button><button data-season="girl">GIRL SEASON</button></div><button class="round" id="theme" aria-label="Tema değiştir">☼</button><button class="round" aria-label="Profil">♡</button></div></header>
+<div class="layout"><aside class="sidebar"><div class="side-label">MENU</div><nav class="nav"><button class="active"><span class="ico">⌂</span>Home</button><button><span class="ico">▦</span>Discover</button><button><span class="ico">♙</span>Candidates</button><button><span class="ico">◉</span>Fan Feed</button><button><span class="ico">▤</span>Episodes</button><button><span class="ico">♫</span>Performances</button><button><span class="ico">♡</span>Communities</button></nav><div class="side-label" style="margin-top:25px">YOUR SPACE</div><nav class="nav"><button><span class="ico">✧</span>My profile</button><button><span class="ico">⚙</span>Settings</button></nav><div class="side-note"><b>Your BIG5 space</b><br>Follow your favorites, share your thoughts and be part of the community.</div></aside>
+<main class="main"><div class="welcome"><div><div class="eyebrow">THE FAN COMMUNITY</div><h1>Welcome to BIG5<span style="color:var(--accent)">.</span></h1><p>Your place for everything BIG5.</p></div><div class="date-pill">✦ &nbsp; SEASON 02</div></div>
+<section class="hero"><div class="hero-copy"><span class="hero-tag">✦ THIS WEEK ON BIG5</span><h2>The stage is<br>yours.</h2><p>Discover the latest performances, follow the candidates and join the conversation.</p><button class="primary" onclick="document.getElementById('candidates').scrollIntoView({behavior:'smooth'})">Explore candidates&nbsp; ↗</button></div><div class="hero-art"><div class="art-card">✦</div><div class="art-card">BIG5</div><div class="art-card">♡</div></div></section>
+<div class="stats"><div class="stat"><strong>02</strong><span>Seasons</span></div><div class="stat"><strong>∞</strong><span>Fan moments</span></div><div class="stat"><strong>YOU</strong><span>Complete the story</span></div></div>
+<div class="section-head" id="candidates"><div><h3>Meet the candidates</h3><p>Get to know the faces of BIG5.</p></div><button class="text-link">View all&nbsp; ↗</button></div>
+<input class="search" id="search" placeholder="⌕  Search candidates..." aria-label="Aday ara">
+<div class="cards" id="candidateCards">
+<article class="candidate" data-name="Batın Turgut"><div class="photo"><small>PHOTO<br>COMING SOON</small></div><h4>Batın Turgut</h4><div class="meta"><span>#01 · 21</span><span class="status">Elendi</span></div></article>
+<article class="candidate" data-name="Taylan Akdokur"><div class="photo" style="background:linear-gradient(145deg,#e8d9d4,#e9e4f1)"><small>PHOTO<br>COMING SOON</small></div><h4>Taylan Akdokur</h4><div class="meta"><span>#02 · 22</span><span class="status">Elendi</span></div></article>
+<article class="candidate" data-name="Raban Say"><div class="photo" style="background:linear-gradient(145deg,#d8e5df,#f0e5d9)"><small>PHOTO<br>COMING SOON</small></div><h4>Raban Say</h4><div class="meta"><span>#03 · 21</span><span class="status">Elendi</span></div></article>
+<article class="candidate" data-name="Kıvanç Öztürk"><div class="photo" style="background:linear-gradient(145deg,#e8dfd2,#d9e3ef)"><small>PHOTO<br>COMING SOON</small></div><h4>Kıvanç Öztürk</h4><div class="meta"><span>#04 · 22</span><span class="status">Aday</span></div></article>
 </div>
-<div class="filters" id="filters">
-<button class="active" data-filter="all">Tümü</button>
-<button data-filter="known">Ayrılık bilgisi var</button>
-<button data-filter="return">Geri dönen</button>
-</div>
-<div class="resultline" id="count" aria-live="polite"></div>
-<div class="grid" id="grid"></div>
-<footer>BIG5 ARCHIVE · FAN-MADE PROJECT · BİLGİLER KULLANICI TARAFINDAN SAĞLANAN NOTLARA DAYANIR</footer>
-</main>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalName">
-<div class="panel"><button class="close" id="close" aria-label="Kapat">×</button><div class="meta" id="modalMeta"></div><h2 id="modalName"></h2><div class="tag" id="modalTag"></div><p id="modalText"></p></div>
-</div>
+<div class="columns"><section class="panel"><div class="section-head" style="margin:0 0 5px"><div><h3>From the fan feed</h3><p>What's happening in the community.</p></div><button class="text-link">See all ↗</button></div><div class="post"><div class="avatar">M</div><div><b>musiclover</b><p>Which performance are you still thinking about? I have so many favorites this week!</p><small>12 min ago · ♡ 24 · ◯ 8 comments</small></div></div><div class="post"><div class="avatar" style="background:linear-gradient(140deg,#d5e5dc,#eee2c9)">A</div><div><b>arda.archive</b><p>Made a little collection of this week's stage moments ✨</p><small>38 min ago · ♡ 17 · ◯ 3 comments</small></div></div></section>
+<section class="panel"><div class="eyebrow">WEEKLY FAN VOTE</div><h3 style="margin:8px 0 5px;font-size:19px">Make your voice heard.</h3><p style="font-size:12px;color:var(--muted);line-height:1.5;margin:0">Who is your BIG5 pick this week?</p><div class="vote"><button onclick="vote(this)">✦ BIG YES</button><button onclick="vote(this)">♡ BIG NO</button></div><p class="poll-note" id="voteNote">Fan poll preview · Not an official competition result.</p></section></div>
+<div class="footer">BIG5 FAN COMMUNITY · MADE FOR THE FANS ♡</div>
+</main></div></div>
+<nav class="mobile-nav"><button><span>⌂</span>Home</button><button><span>▦</span>Discover</button><button><span>♙</span>Candidates</button><button><span>◉</span>Feed</button><button><span>♡</span>Profile</button></nav>
 <script>
-const people=[
-[1,"Batın Turgut","prep","", ""],
-[2,"Taylan Akdokur","prep","Ayrıldı","Hazırlık Sezonu 7. Bölüm — Dance Battle Görevi. Dans düellosunu kaybederek yarışmaya veda etti."],
-[3,"Raban Say","prep","Ayrıldı","Hazırlık Sezonu 9. Bölüm — Dans Görevi. Koreografi ve genel vokal performansındaki eksiklikler nedeniyle elendi."],
-[4,"Kıvanç Öztürk","prep","", ""],
-[5,"Arda Bardan","prep","Ayrıldı","Hazırlık Sezonu 8. Bölüm — Vokal Görevi. Jüri, vokal ve dans tekniğini yetersiz buldu."],
-[6,"Arben Alacalıoğlu","main","Ayrıldı","Ana Sezon / 2. Sezon 4. Bölüm. Taha Yıldız ile “Ayrılıyoruz” performansındaki eleme düellosunu jüri oylamasıyla kaybetti."],
-[7,"Poyraz Mert","prep","", ""],
-[8,"Ömür Özkapıcı","prep","", ""],
-[9,"Kaan Kaplan","prep","Ayrıldı","Hazırlık Sezonu 10. Bölüm — Düet Görevi. Jüri vokal performansını yeterli bulmadı."],
-[10,"Efe Adabaş","prep","", ""],
-[11,"Demir Demircioğlu","prep","", ""],
-[12,"Taha Yıldız","prep","", ""],
-[13,"Yusuf Öztürk","prep","Ayrıldı","Hazırlık Sezonu 11. Bölüm (Final). Üçlü dans görevinin ardından 15 kişilik Ana Sezon kadrosuna seçilemedi."],
-[14,"Ömer Uygur","prep","Ayrıldı","Hazırlık Sezonu 6. Bölüm — Rap Görevi. Jüri değerlendirmesinde performans puanı yetersiz bulundu."],
-[15,"Emir Artan","prep","Ayrıldı","Hazırlık Sezonu 11. Bölüm (Final). Final grup dansı değerlendirmesinin ardından ilk 15'e giremedi."],
-[16,"Harun Gülbahar","prep","", ""],
-[17,"Berkay Kendigül","prep","", ""],
-[18,"Yiğit Güney","prep","", ""],
-[19,"Ömer Faruk Kabak","prep","", ""],
-[20,"Kaan Yıldırım","prep","Ayrıldı","Hazırlık Sezonu 11. Bölüm (Final). Ana kadroya seçilmeyerek hazırlık sezonunun son elenen adayı oldu."],
-[21,"Arda Özal","main","Geri döndü","Hazırlık Sezonu 10. Bölüm — Düet Görevi'nde elendi. Daha sonra Ana Sezon'a yeni aday olarak geri döndü."],
-[22,"Emir Kolçe","prep","", ""],
-[23,"Efe Alim","main","Ayrıldı","2. Sezon 8. Bölüm. Emir Kolçe ile eleme düellosunu kaybetti. Sonrasında ikisinin yeniden eleme havuzuna girdiği bilgisi de paylaşıldı."],
-[24,"Arda Çatak","prep","", ""],
-[25,"Umutcan Tağ","prep","Ayrıldı","Hazırlık Sezonu 4. Bölüm. Kişisel sebepleri nedeniyle kendi isteğiyle çekildi; yarışmadan ayrılan ilk isim oldu."],
-[26,"Baran Güven","main","Yeni aday","Ana Sezon'a yeni katılan aday."]
-];
-let active="all";
-const grid=document.getElementById("grid"), search=document.getElementById("search"), season=document.getElementById("season"), count=document.getElementById("count");
-function render(){
- const q=search.value.trim().toLocaleLowerCase("tr-TR"), s=season.value;
- const filtered=people.filter(p=>{
-  const match=(!q||p[1].toLocaleLowerCase("tr-TR").includes(q)||String(p[0]).includes(q)||("#"+String(p[0]).padStart(2,"0")).includes(q));
-  const seasonMatch=s==="all"||(s==="prep"&&p[2]==="prep")||(s==="main"&&p[2]==="main");
-  const filterMatch=active==="all"||(active==="known"&&p[3]==="Ayrıldı")||(active==="return"&&p[3]==="Geri döndü");
-  return match&&seasonMatch&&filterMatch;
- });
- count.textContent=filtered.length+" aday gösteriliyor";
- grid.innerHTML="";
- filtered.forEach(p=>{
-  const b=document.createElement("button");b.className="person";
-  const num=document.createElement("div");num.className="number";num.textContent="#"+String(p[0]).padStart(2,"0");
-  const name=document.createElement("div");name.className="name";name.textContent=p[1];
-  const tag=document.createElement("span");tag.className="tag";tag.textContent=p[3]||"Durum bilgisi eklenmedi";
-  b.append(num,name,tag);b.addEventListener("click",()=>openProfile(p));grid.appendChild(b);
- });
-}
-function openProfile(p){
- document.getElementById("modalMeta").textContent="#"+String(p[0]).padStart(2,"0")+" / "+(p[2]==="prep"?"HAZIRLIK SEZONU":"ANA SEZON");
- document.getElementById("modalName").textContent=p[1];
- document.getElementById("modalTag").textContent=p[3]||"Durum bilgisi eklenmedi";
- document.getElementById("modalText").textContent=p[4]||"Bu aday için henüz ayrıntılı yarışma geçmişi eklenmedi.";
- document.getElementById("modal").classList.add("show");
-}
-search.addEventListener("input",render);season.addEventListener("change",render);
-document.querySelectorAll("#filters button").forEach(b=>b.addEventListener("click",()=>{active=b.dataset.filter;document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("active",x===b));render()}));
-document.getElementById("close").addEventListener("click",()=>document.getElementById("modal").classList.remove("show"));
-document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")e.currentTarget.classList.remove("show")});
-render();
-</script>
-</body></html>
+document.getElementById('theme').addEventListener('click',()=>{document.body.classList.toggle('dark');document.getElementById('theme').textContent=document.body.classList.contains('dark')?'☾':'☼'});
+document.querySelectorAll('.season-switch button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.season-switch button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelector('.date-pill').textContent='✦  '+(b.dataset.season==='boy'?'BOY':'GIRL')+' SEASON'}));
+document.getElementById('search').addEventListener('input',e=>{const q=e.target.value.toLocaleLowerCase('tr');document.querySelectorAll('.candidate').forEach(c=>c.style.display=c.dataset.name.toLocaleLowerCase('tr').includes(q)?'':'none')});
+function vote(btn){document.getElementById('voteNote').textContent='Thanks for testing the poll preview! Voting will be connected in the next development stage.';document.querySelectorAll('.vote button').forEach(b=>b.style.outline='none');btn.style.outline='2px solid var(--accent)'}
+</script></body></html>
